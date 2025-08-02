@@ -1,0 +1,1511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blackboard Learn - Business Analytics 101</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+
+        /* Blackboard Header - More Authentic */
+        .bb-header {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            padding: 15px 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .bb-header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #0073aa, #004d7a);
+        }
+
+        .bb-header h1 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .bb-header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        /* Plugin Integration Banner */
+        .plugin-banner {
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            color: white;
+            padding: 8px 20px;
+            font-size: 12px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .plugin-banner::before {
+            content: '⚡';
+            margin-right: 8px;
+        }
+
+        .plugin-banner::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        /* Main Container */
+        .main-container {
+            display: flex;
+            min-height: calc(100vh - 120px);
+        }
+
+        /* Left Sidebar - Authentic Blackboard Style */
+        .bb-sidebar {
+            width: 250px;
+            background: white;
+            border-right: 1px solid #e0e0e0;
+            padding: 20px 0;
+            box-shadow: 2px 0 5px rgba(0,0,0,0.05);
+        }
+
+        .bb-nav-item {
+            padding: 12px 20px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border-left: 3px solid transparent;
+            font-size: 14px;
+            position: relative;
+        }
+
+        .bb-nav-item:hover {
+            background-color: #f8f9fa;
+            border-left-color: #0073aa;
+        }
+
+        .bb-nav-item.active {
+            background-color: #e3f2fd;
+            border-left-color: #0073aa;
+            color: #0073aa;
+            font-weight: 500;
+        }
+
+        .bb-nav-item.momentum {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            margin: 10px 0;
+            border-radius: 8px;
+            margin-left: 10px;
+            margin-right: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .bb-nav-item.momentum::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .bb-nav-item.momentum:hover {
+            background: linear-gradient(135deg, #5a6fd8 0%, #6a4190 100%);
+            transform: translateY(-1px);
+        }
+
+        .momentum-badge {
+            background: #ff4757;
+            color: white;
+            padding: 2px 6px;
+            border-radius: 10px;
+            font-size: 10px;
+            margin-left: 8px;
+            animation: bounce 1s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-3px); }
+            60% { transform: translateY(-2px); }
+        }
+
+        /* Main Content Area */
+        .main-content {
+            flex: 1;
+            padding: 30px;
+            background: #f8f9fa;
+        }
+
+        .content-header {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            border-left: 4px solid #0073aa;
+        }
+
+        .content-header h2 {
+            color: #1a1a2e;
+            margin-bottom: 10px;
+        }
+
+        /* Course Modules - More Realistic */
+        .module-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .module-card {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+            cursor: pointer;
+            position: relative;
+            border: 1px solid #e0e0e0;
+        }
+
+        .module-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            border-color: #667eea;
+        }
+
+        .module-card.completed {
+            border-left: 4px solid #51cf66;
+            background: linear-gradient(135deg, #f8fff9 0%, #e8f5e8 100%);
+        }
+
+        .module-card.completed::after {
+            content: "✅";
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 20px;
+            animation: checkmark 0.5s ease-in-out;
+        }
+
+        @keyframes checkmark {
+            0% { transform: scale(0); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        .module-card h3 {
+            color: #1a1a2e;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .module-icon {
+            margin-right: 10px;
+            font-size: 20px;
+        }
+
+        .module-progress {
+            background: #e9ecef;
+            height: 6px;
+            border-radius: 3px;
+            margin: 10px 0;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            transition: width 0.5s ease-out;
+            position: relative;
+        }
+
+        .progress-bar::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shimmer 1.5s infinite;
+        }
+
+        .module-status {
+            font-size: 12px;
+            color: #666;
+            margin-top: 5px;
+            font-weight: 500;
+        }
+
+        /* Momentum Sidebar - Enhanced */
+        .momentum-sidebar {
+            width: 320px;
+            background: white;
+            border-left: 1px solid #e0e0e0;
+            padding: 20px;
+            overflow-y: auto;
+            box-shadow: -2px 0 5px rgba(0,0,0,0.05);
+        }
+
+        .momentum-widget {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .momentum-widget::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #ff6b6b, #ff8e8e);
+        }
+
+        .momentum-widget h3 {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .momentum-widget h3::before {
+            margin-right: 10px;
+            font-size: 18px;
+        }
+
+        .streak-counter {
+            font-size: 24px;
+            font-weight: bold;
+            margin: 10px 0;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .quest-progress {
+            background: rgba(255,255,255,0.2);
+            border-radius: 10px;
+            padding: 15px;
+            margin: 15px 0;
+            backdrop-filter: blur(10px);
+        }
+
+        .xp-display {
+            font-size: 20px;
+            font-weight: bold;
+            text-align: center;
+            margin: 10px 0;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .checkin-circle {
+            background: rgba(255,255,255,0.1);
+            border-radius: 8px;
+            padding: 15px;
+            margin: 10px 0;
+            backdrop-filter: blur(10px);
+        }
+
+        .circle-members {
+            display: flex;
+            gap: 8px;
+            margin: 10px 0;
+        }
+
+        .member-avatar {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            border: 2px solid rgba(255,255,255,0.5);
+        }
+
+        .btn {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 14px;
+            backdrop-filter: blur(10px);
+        }
+
+        .btn:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-1px);
+        }
+
+        .btn-primary {
+            background: #ff6b6b;
+        }
+
+        .btn-primary:hover {
+            background: #ff5252;
+        }
+
+        /* Dashboard - Enhanced */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .dashboard-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            border: 1px solid #e0e0e0;
+            transition: transform 0.2s;
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .dashboard-card h4 {
+            color: #1a1a2e;
+            margin-bottom: 10px;
+        }
+
+        .dashboard-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        /* Notifications - Enhanced */
+        .notification {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            color: #856404;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .notification::before {
+            content: '🎉';
+            margin-right: 8px;
+        }
+
+        /* Plugin Integration Indicators */
+        .plugin-indicator {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(102, 126, 234, 0.95);
+            color: white;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        /* Notification Center */
+        .notification-center {
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            width: 350px;
+            max-height: 400px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            z-index: 1000;
+            display: none;
+            overflow: hidden;
+        }
+
+        .notification-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .notification-list {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .notification-item {
+            padding: 15px;
+            border-bottom: 1px solid #f0f0f0;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .notification-item:hover {
+            background: #f8f9fa;
+        }
+
+        .notification-item.unread {
+            background: #e3f2fd;
+            border-left: 3px solid #667eea;
+        }
+
+        .notification-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #1a1a2e;
+        }
+
+        .notification-content {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .notification-time {
+            font-size: 12px;
+            color: #999;
+        }
+
+        .notification-badge {
+            position: fixed;
+            top: 70px;
+            right: 20px;
+            background: #ff4757;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+            z-index: 1001;
+            animation: pulse 2s infinite;
+        }
+
+        /* Course Material Integration */
+        .course-material-integration {
+            background: rgba(102, 126, 234, 0.05);
+            border: 1px solid rgba(102, 126, 234, 0.2);
+            border-radius: 8px;
+            padding: 15px;
+            margin: 10px 0;
+        }
+
+        .integration-badge {
+            background: #667eea;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 10px;
+            margin-left: 8px;
+        }
+
+        /* Plugin Integration Enhanced */
+        .plugin-integration {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(102, 126, 234, 0.95);
+            color: white;
+            padding: 12px 16px;
+            border-radius: 25px;
+            font-size: 14px;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .plugin-integration:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Plugin Settings Panel */
+        .plugin-settings {
+            position: fixed;
+            top: 50%;
+            right: 20px;
+            transform: translateY(-50%);
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            z-index: 999;
+            display: none;
+            min-width: 250px;
+        }
+
+        .settings-toggle {
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            background: rgba(102, 126, 234, 0.9);
+            color: white;
+            border: none;
+            padding: 8px;
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 1000;
+            width: 40px;
+            height: 40px;
+            font-size: 16px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .momentum-sidebar {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-container {
+                flex-direction: column;
+            }
+            
+            .bb-sidebar {
+                width: 100%;
+                order: 2;
+            }
+            
+            .main-content {
+                order: 1;
+            }
+        }
+
+        /* Hidden pages */
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* Quest animations */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .quest-complete {
+            animation: pulse 0.6s ease-in-out;
+        }
+
+        /* Loading states */
+        .loading {
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        .loading::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 20px;
+            height: 20px;
+            margin: -10px 0 0 -10px;
+            border: 2px solid #667eea;
+            border-top: 2px solid transparent;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Real-time updates */
+        .live-indicator {
+            background: #51cf66;
+            color: white;
+            padding: 2px 6px;
+            border-radius: 10px;
+            font-size: 10px;
+            margin-left: 5px;
+            animation: pulse 2s infinite;
+        }
+
+        /* Plugin Settings Panel */
+        .plugin-settings {
+            position: fixed;
+            top: 50%;
+            right: 20px;
+            transform: translateY(-50%);
+            background: white;
+            border-radius: 8px;
+            padding: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            z-index: 999;
+            display: none;
+        }
+
+        .settings-toggle {
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            background: rgba(102, 126, 234, 0.9);
+            color: white;
+            border: none;
+            padding: 8px;
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 1000;
+            width: 40px;
+            height: 40px;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Plugin Integration Banner -->
+    <div class="plugin-banner">
+        Momentum Plugin Active - Enhancing your learning experience
+    </div>
+
+    <!-- Plugin Integration Indicator -->
+    <div class="plugin-indicator">
+        ⚡ Momentum Plugin Active
+    </div>
+
+    <!-- Notification History Toggle -->
+    <button class="settings-toggle" onclick="toggleNotifications()">🔔</button>
+
+    <!-- Plugin Settings Panel -->
+    <div class="plugin-settings" id="settingsPanel">
+        <h4>Momentum Settings</h4>
+        <div style="margin: 10px 0;">
+            <label><input type="checkbox" checked> Enable Notifications</label>
+        </div>
+        <div style="margin: 10px 0;">
+            <label><input type="checkbox"> Auto-log Study Sessions</label>
+        </div>
+        <div style="margin: 10px 0;">
+            <label><input type="checkbox" checked> Show Progress Badges</label>
+        </div>
+        <button onclick="toggleSettings()" style="margin-top: 10px; padding: 5px 10px; background: #667eea; color: white; border: none; border-radius: 4px; cursor: pointer;">Close</button>
+    </div>
+
+    <!-- Notification Center -->
+    <div class="notification-center" id="notificationCenter">
+        <div class="notification-header">
+            <span>🔔 Notifications</span>
+            <button onclick="toggleNotifications()" style="background: none; border: none; color: white; cursor: pointer;">✕</button>
+        </div>
+        <div class="notification-list" id="notificationList">
+            <!-- Notifications will be populated here -->
+        </div>
+    </div>
+
+    <!-- Notification Badge -->
+    <div class="notification-badge" id="notificationBadge" onclick="toggleNotifications()" style="display: none;">
+        0
+    </div>
+
+    <!-- Plugin Integration Button -->
+    <div class="plugin-integration" onclick="togglePluginMenu()">
+        ⚡ Momentum
+    </div>
+
+    <!-- Reset Button for Demo -->
+    <button onclick="resetDemo()" style="position: fixed; top: 20px; left: 20px; background: #ff4757; color: white; border: none; padding: 8px 12px; border-radius: 6px; font-size: 12px; cursor: pointer; z-index: 1000;">
+        🔄 Reset Demo
+    </button>
+
+    <!-- Blackboard Header -->
+    <div class="bb-header">
+        <h1>Business Analytics 101</h1>
+        <p>Week 5: Predictive Modeling & Data Visualization</p>
+    </div>
+
+    <div class="main-container">
+        <!-- Left Sidebar - Blackboard Navigation -->
+        <nav class="bb-sidebar">
+            <div class="bb-nav-item active">
+                📚 Course Materials
+            </div>
+            <div class="bb-nav-item">
+                📝 Assignments
+            </div>
+            <div class="bb-nav-item">
+                📊 Grades
+            </div>
+            <div class="bb-nav-item">
+                💬 Discussions
+            </div>
+            <div class="bb-nav-item">
+                📅 Calendar
+            </div>
+            <div class="bb-nav-item momentum" onclick="showMomentumDashboard()">
+                ⚡ Momentum
+                <span class="momentum-badge">3</span>
+            </div>
+    </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Course Materials Page -->
+            <div id="course-materials" class="page active">
+                <div class="content-header">
+                    <h2>📚 Course Materials <span class="integration-badge">Momentum Enhanced</span></h2>
+                    <p>Complete this week's modules to earn XP and build your study streak!</p>
+                </div>
+
+                <!-- Encouraging Notification -->
+                <div class="notification">
+                    🎉 Great job! You've maintained a 5-day study streak. Keep it up!
+                </div>
+
+                <div class="module-grid">
+                    <div class="module-card" data-module="lecture" onclick="completeModule('lecture')">
+                        <h3><span class="module-icon">📺</span> Lecture Video: Predictive Modeling Basics</h3>
+                        <p>Duration: 45 minutes</p>
+                        <div class="module-progress">
+                            <div class="progress-bar" style="width: 0%"></div>
+                        </div>
+                        <p><strong>Reward:</strong> 25 XP + Study Streak</p>
+                        <div class="module-status">Status: Not Started</div>
+                    </div>
+
+                    <div class="module-card" data-module="reading" onclick="completeModule('reading')">
+                        <h3><span class="module-icon">📖</span> Chapter 5: Regression Analysis</h3>
+                        <p>Estimated time: 30 minutes</p>
+                        <div class="module-progress">
+                            <div class="progress-bar" style="width: 0%"></div>
+                        </div>
+                        <p><strong>Reward:</strong> 20 XP + Knowledge Badge</p>
+                        <div class="module-status">Status: Not Started</div>
+                    </div>
+
+                    <div class="module-card" data-module="quiz" onclick="completeModule('quiz')">
+                        <h3><span class="module-icon">🧠</span> Weekly Quiz: Predictive Models</h3>
+                        <p>Due: Friday, 11:59 PM</p>
+                        <div class="module-progress">
+                            <div class="progress-bar" style="width: 0%"></div>
+                        </div>
+                        <p><strong>Reward:</strong> 50 XP + Boss Battle Bonus</p>
+                        <div class="module-status">Status: Not Started</div>
+                    </div>
+
+                    <div class="module-card" data-module="assignment" onclick="completeModule('assignment')">
+                        <h3><span class="module-icon">📊</span> Assignment: Data Visualization</h3>
+                        <p>Due: Sunday, 11:59 PM</p>
+                        <div class="module-progress">
+                            <div class="progress-bar" style="width: 0%"></div>
+                        </div>
+                        <p><strong>Reward:</strong> 75 XP + Creative Badge</p>
+                        <div class="module-status">Status: Not Started</div>
+                    </div>
+                </div>
+
+                <!-- Dashboard -->
+                <div class="dashboard-grid">
+                    <div class="dashboard-card">
+                        <h4>Weekly Progress</h4>
+                        <div class="dashboard-value">0%</div>
+                        <p>0 of 4 modules completed</p>
+                    </div>
+                    <div class="dashboard-card">
+                        <h4>Total XP Earned</h4>
+                        <div class="dashboard-value">0</div>
+                        <p>This week</p>
+                    </div>
+                    <div class="dashboard-card">
+                        <h4>Study Streak</h4>
+                        <div class="dashboard-value">5 days</div>
+                        <p>Keep it going!</p>
+                    </div>
+                    <div class="dashboard-card">
+                        <h4>Badges Earned</h4>
+                        <div class="dashboard-value">8</div>
+                        <p>This semester</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Momentum Dashboard Page -->
+            <div id="momentum-dashboard" class="page">
+                <div class="content-header">
+                    <h2>⚡ Momentum Dashboard</h2>
+                    <p>Track your progress, build habits, and connect with peers</p>
+                </div>
+
+                <div class="module-grid">
+                    <!-- Habit Coach Widget -->
+                    <div class="momentum-widget">
+        <h3>📅 Habit Coach</h3>
+                        <div class="streak-counter">🔥 5 Day Streak!</div>
+                        <p>You're on fire! Maintain your streak by studying today.</p>
+                        <div style="margin: 15px 0;">
+                            <div style="display: flex; justify-content: space-between; margin: 5px 0;">
+                                <span>Mon</span>
+                                <span>✅</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; margin: 5px 0;">
+                                <span>Tue</span>
+                                <span>✅</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; margin: 5px 0;">
+                                <span>Wed</span>
+                                <span>✅</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; margin: 5px 0;">
+                                <span>Thu</span>
+                                <span>✅</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; margin: 5px 0;">
+                                <span>Fri</span>
+                                <span>✅</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; margin: 5px 0;">
+                                <span>Today</span>
+                                <span>⏳</span>
+                            </div>
+                        </div>
+                        <button class="btn" onclick="logStudySession()">View Habit Coach</button>
+      </div>
+
+                    <!-- Quest Mode Widget -->
+                    <div class="momentum-widget">
+        <h3>🎯 Quest Progress</h3>
+                        <div class="quest-progress">
+                            <div class="xp-display">0 XP</div>
+                            <p>Weekly Goal: 500 XP</p>
+                            <div class="module-progress">
+                                <div class="progress-bar" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <h4>Active Quests:</h4>
+                        <ul style="list-style: none; padding: 0;">
+                            <li style="margin: 8px 0;">⏳ Complete Lecture Video (25 XP)</li>
+                            <li style="margin: 8px 0;">⏳ Read Chapter 5 (20 XP)</li>
+                            <li style="margin: 8px 0;">⏳ Take Weekly Quiz (50 XP)</li>
+                            <li style="margin: 8px 0;">⏳ Submit Assignment (75 XP)</li>
+                        </ul>
+                        <button class="btn" onclick="viewAllQuests()">View All Quests</button>
+                    </div>
+
+                    <!-- Check-in Circles Widget -->
+                    <div class="momentum-widget">
+                        <h3>👥 Check-in Circles</h3>
+                        <div class="checkin-circle">
+                            <h4>Study Group Alpha</h4>
+                            <p>Daily check-in: "How's your progress on the assignment?"</p>
+                            <div class="circle-members">
+                                <div class="member-avatar">S</div>
+                                <div class="member-avatar">M</div>
+                                <div class="member-avatar">J</div>
+                                <div class="member-avatar">+2</div>
+                            </div>
+                            <p style="font-size: 12px;">3 members checked in today</p>
+                        </div>
+                        <button class="btn btn-primary" onclick="joinCheckin()">Join Check-in</button>
+                        <button class="btn" onclick="createCircle()">Create New Circle</button>
+                    </div>
+                </div>
+
+                <!-- Detailed Stats -->
+                <div class="dashboard-grid">
+                    <div class="dashboard-card">
+                        <h4>Study Hours</h4>
+                        <div class="dashboard-value">12.5h</div>
+                        <p>This week</p>
+                    </div>
+                    <div class="dashboard-card">
+                        <h4>Quests Completed</h4>
+                        <div class="dashboard-value">24</div>
+                        <p>This semester</p>
+                    </div>
+                    <div class="dashboard-card">
+                        <h4>Peer Connections</h4>
+                        <div class="dashboard-value">8</div>
+                        <p>Active study partners</p>
+                    </div>
+                    <div class="dashboard-card">
+                        <h4>Momentum Score</h4>
+                        <div class="dashboard-value">85</div>
+                        <p>Excellent!</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Momentum Sidebar -->
+        <aside class="momentum-sidebar">
+            <div class="momentum-widget">
+                <h3>⚡ Quick Stats</h3>
+                <div class="xp-display">0 XP</div>
+                <p>Weekly Progress: 0%</p>
+                <div class="module-progress">
+                    <div class="progress-bar" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <div class="momentum-widget">
+                <h3>🔥 Streak Alert</h3>
+                <div class="streak-counter">5 Days!</div>
+                <p>You're 2 days away from a week-long streak bonus!</p>
+                <button class="btn" onclick="logStudySession()">View Habit Coach</button>
+      </div>
+
+            <div class="momentum-widget">
+                <h3>👥 Circle Update</h3>
+                <p>Sarah just completed the lecture video!</p>
+                <p>Join the discussion in your study circle.</p>
+                <button class="btn btn-primary" onclick="joinCheckin()">Join Now</button>
+      </div>
+
+            <div class="momentum-widget">
+                <h3>🎯 Next Quest</h3>
+                <p>Weekly Quiz: Predictive Models</p>
+                <p>Reward: 50 XP + Boss Battle Bonus</p>
+                <button class="btn" onclick="startQuest()">Start Quest</button>
+            </div>
+    </aside>
+  </div>
+
+    <script>
+        // Plugin State Management
+        const MomentumPlugin = {
+            // Persistent data storage
+            data: {
+                currentXP: 0,
+                studyStreak: 5,
+                completedModules: [],
+                weeklyGoal: 500,
+                lastStudyDate: new Date().toDateString(),
+                userPreferences: {
+                    notifications: true,
+                    autoLogging: false,
+                    privacyLevel: 'standard'
+                }
+            },
+
+            // Initialize plugin
+            init() {
+                this.loadData();
+                this.setupEventListeners();
+                this.updateDisplay();
+                this.startRealTimeUpdates();
+                this.initializePluginIndicators();
+                this.simulateMobileNotifications();
+            },
+
+            // Load data from localStorage (simulating database)
+            loadData() {
+                const saved = localStorage.getItem('momentumPluginData');
+                if (saved) {
+                    this.data = { ...this.data, ...JSON.parse(saved) };
+                }
+            },
+
+            // Save data to localStorage
+            saveData() {
+                localStorage.setItem('momentumPluginData', JSON.stringify(this.data));
+            },
+
+            // Reset all data for demo purposes
+            resetData() {
+                this.data = {
+                    currentXP: 0,
+                    studyStreak: 5,
+                    completedModules: [],
+                    weeklyGoal: 500,
+                    lastStudyDate: new Date().toDateString(),
+                    userPreferences: {
+                        notifications: true,
+                        autoLogging: false,
+                        privacyLevel: 'standard'
+                    }
+                };
+                localStorage.removeItem('momentumPluginData');
+                this.updateDisplay();
+            },
+
+            // Simulate encouraging notifications
+            simulateMobileNotifications() {
+                // Initial welcome notification
+                setTimeout(() => {
+                    addNotification('Welcome to Momentum!', 'You\'re doing amazing! Your 5-day study streak shows incredible dedication. Keep up the fantastic work! 🌟', 'welcome');
+                }, 2000);
+
+                // Encouraging reminder
+                setTimeout(() => {
+                    addNotification('You\'ve Got This!', 'Remember, every small step counts! You\'re building amazing study habits that will last a lifetime. 💪', 'encouragement');
+                }, 12000);
+
+                // Progress celebration
+                setTimeout(() => {
+                    addNotification('Celebrating Your Progress!', 'You\'re making incredible progress! Your consistent effort is what sets you apart. Keep shining! ✨', 'progress');
+                }, 25000);
+
+                // Motivational reminder
+                setTimeout(() => {
+                    addNotification('You\'re Inspiring Others!', 'Your dedication is motivating your study circle! Sarah and Mike are inspired by your consistency. 🌟', 'motivation');
+                }, 38000);
+
+                // Achievement reminder
+                setTimeout(() => {
+                    addNotification('Almost There!', 'You\'re so close to your weekly goal! Your determination is incredible. You\'ve got this! 🎯', 'achievement');
+                }, 50000);
+            },
+
+            // Update all displays
+            updateDisplay() {
+                this.updateXPDisplay();
+                this.updateProgressBars();
+                this.updateModuleStatus();
+                this.updateDashboard();
+            },
+
+            // Update XP displays
+            updateXPDisplay() {
+                const xpDisplays = document.querySelectorAll('.xp-display');
+                xpDisplays.forEach(display => {
+                    display.textContent = this.data.currentXP + ' XP';
+                });
+                
+                // Update progress bar
+                const progressPercentage = Math.min((this.data.currentXP / this.data.weeklyGoal) * 100, 100);
+                const progressBars = document.querySelectorAll('.momentum-widget .progress-bar');
+                progressBars.forEach(bar => {
+                    bar.style.width = progressPercentage + '%';
+                });
+            },
+
+            // Update progress bars
+            updateProgressBars() {
+                const modules = document.querySelectorAll('.module-card');
+                modules.forEach(module => {
+                    const moduleType = module.dataset.module;
+                    const progressBar = module.querySelector('.progress-bar');
+                    const status = module.querySelector('.module-status');
+                    
+                    if (this.data.completedModules.includes(moduleType)) {
+                        progressBar.style.width = '100%';
+                        module.classList.add('completed');
+                        status.textContent = 'Status: Completed';
+                    } else {
+                        progressBar.style.width = '0%';
+                        module.classList.remove('completed');
+                        status.textContent = 'Status: Not Started';
+                    }
+                });
+            },
+
+            // Update module status
+            updateModuleStatus() {
+                const completedCount = this.data.completedModules.length;
+                const totalModules = 4;
+                const progressPercentage = Math.round((completedCount / totalModules) * 100);
+                
+                const progressValue = document.querySelector('.dashboard-value');
+                if (progressValue) {
+                    progressValue.textContent = progressPercentage + '%';
+                }
+            },
+
+            // Update dashboard
+            updateDashboard() {
+                const xpCard = document.querySelector('.dashboard-card:nth-child(2) .dashboard-value');
+                if (xpCard) {
+                    xpCard.textContent = this.data.currentXP;
+                }
+            },
+
+            // Setup event listeners
+            setupEventListeners() {
+                // Navigation
+                document.querySelectorAll('.bb-nav-item').forEach((item, index) => {
+                    if (index === 0) {
+                        item.addEventListener('click', () => this.showCourseMaterials());
+                    } else if (item.classList.contains('momentum')) {
+                        item.addEventListener('click', () => this.showMomentumDashboard());
+                    }
+                });
+            },
+
+            // Initialize plugin indicators
+            initializePluginIndicators() {
+                // Show plugin indicator for 3 seconds
+                setTimeout(() => {
+                    const indicator = document.querySelector('.plugin-indicator');
+                    if (indicator) {
+                        indicator.style.opacity = '0.7';
+                    }
+                }, 3000);
+            },
+
+            // Start real-time updates
+            startRealTimeUpdates() {
+                setInterval(() => {
+                    this.updateLiveIndicators();
+                }, 30000); // Update every 30 seconds
+            },
+
+            // Update live indicators
+            updateLiveIndicators() {
+                const indicators = document.querySelectorAll('.live-indicator');
+                indicators.forEach(indicator => {
+                    indicator.style.opacity = indicator.style.opacity === '0.5' ? '1' : '0.5';
+                });
+            },
+
+            // Complete module function
+            completeModule(moduleType) {
+                const moduleCard = event.currentTarget;
+                
+                // Add loading state
+                moduleCard.classList.add('loading');
+                
+                // Simulate API call
+                setTimeout(() => {
+                    // Calculate XP based on module type
+                    let xpEarned = 0;
+                    switch(moduleType) {
+                        case 'lecture': xpEarned = 25; break;
+                        case 'reading': xpEarned = 20; break;
+                        case 'quiz': xpEarned = 50; break;
+                        case 'assignment': xpEarned = 75; break;
+                    }
+                    
+                    // Update data
+                    this.data.currentXP += xpEarned;
+                    this.data.completedModules.push(moduleType);
+                    
+                    // Save data
+                    this.saveData();
+                    
+                    // Update display
+                    this.updateDisplay();
+                    
+                    // Remove loading state
+                    moduleCard.classList.remove('loading');
+                    moduleCard.classList.add('quest-complete');
+                    
+                    // Show completion message and add notification
+                    this.showNotification(`🎉 Module completed! You earned ${xpEarned} XP!`);
+                    addNotification('Quest Completed!', `You earned ${xpEarned} XP for completing the ${moduleType} module.`, 'success');
+                    
+                    // Reset animation after delay
+                    setTimeout(() => {
+                        moduleCard.classList.remove('quest-complete');
+                    }, 600);
+                }, 1000);
+            },
+
+            // Show notification
+            showNotification(message) {
+                const notification = document.createElement('div');
+                notification.className = 'notification';
+                notification.textContent = message;
+                notification.style.position = 'fixed';
+                notification.style.top = '20px';
+                notification.style.left = '50%';
+                notification.style.transform = 'translateX(-50%)';
+                notification.style.zIndex = '1001';
+                
+                document.body.appendChild(notification);
+                
+                setTimeout(() => {
+                    notification.remove();
+                }, 3000);
+            },
+
+            // Navigation functions
+            showMomentumDashboard() {
+                document.getElementById('course-materials').classList.remove('active');
+                document.getElementById('momentum-dashboard').classList.add('active');
+                
+                document.querySelectorAll('.bb-nav-item').forEach(item => item.classList.remove('active'));
+                document.querySelector('.bb-nav-item.momentum').classList.add('active');
+            },
+
+            showCourseMaterials() {
+                document.getElementById('momentum-dashboard').classList.remove('active');
+                document.getElementById('course-materials').classList.add('active');
+                
+                document.querySelectorAll('.bb-nav-item').forEach(item => item.classList.remove('active'));
+                document.querySelector('.bb-nav-item:first-child').classList.add('active');
+            },
+
+            // Feature navigation
+            logStudySession() {
+                window.location.href = 'habit-coach.html';
+            },
+
+            viewAllQuests() {
+                window.location.href = 'quests.html';
+            },
+
+            startQuest() {
+                window.location.href = 'quests.html';
+            },
+
+            joinCheckin() {
+                window.location.href = 'circles.html';
+            },
+
+            createCircle() {
+                window.location.href = 'circles.html';
+            }
+        };
+
+        // Settings toggle function
+        function toggleSettings() {
+            const settingsPanel = document.getElementById('settingsPanel');
+            settingsPanel.style.display = settingsPanel.style.display === 'block' ? 'none' : 'block';
+        }
+
+        // Notification system
+        function toggleNotifications() {
+            const notificationCenter = document.getElementById('notificationCenter');
+            const notificationBadge = document.getElementById('notificationBadge');
+            
+            if (notificationCenter.style.display === 'block') {
+                notificationCenter.style.display = 'none';
+                notificationBadge.style.display = 'none';
+            } else {
+                notificationCenter.style.display = 'block';
+                notificationBadge.style.display = 'none';
+            }
+        }
+
+        function addNotification(title, content, type = 'info') {
+            const notificationList = document.getElementById('notificationList');
+            const notificationBadge = document.getElementById('notificationBadge');
+            
+            // Add icon based on type
+            let icon = '📢';
+            switch(type) {
+                case 'welcome': icon = '🎉'; break;
+                case 'encouragement': icon = '💪'; break;
+                case 'progress': icon = '✨'; break;
+                case 'motivation': icon = '🌟'; break;
+                case 'achievement': icon = '🎯'; break;
+                case 'success': icon = '✅'; break;
+                case 'reminder': icon = '⏰'; break;
+                case 'peer': icon = '👤'; break;
+            }
+            
+            const notificationItem = document.createElement('div');
+            notificationItem.className = 'notification-item unread';
+            notificationItem.innerHTML = `
+                <div class="notification-title">${icon} ${title}</div>
+                <div class="notification-content">${content}</div>
+                <div class="notification-time">Just now</div>
+            `;
+            
+            notificationList.insertBefore(notificationItem, notificationList.firstChild);
+            
+            // Update badge
+            const currentCount = parseInt(notificationBadge.textContent) || 0;
+            notificationBadge.textContent = currentCount + 1;
+            notificationBadge.style.display = 'flex';
+            
+            // Auto-remove unread status after 5 seconds
+            setTimeout(() => {
+                notificationItem.classList.remove('unread');
+            }, 5000);
+            
+            // Show toast notification for all encouraging notifications
+            if (type === 'welcome' || type === 'encouragement' || type === 'progress' || type === 'motivation' || type === 'achievement' || type === 'success') {
+                const toast = document.createElement('div');
+                toast.style.cssText = `
+                    position: fixed;
+                    top: 100px;
+                    right: 20px;
+                    background: linear-gradient(135deg, #667eea, #764ba2);
+                    color: white;
+                    padding: 15px 20px;
+                    border-radius: 8px;
+                    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+                    z-index: 1002;
+                    max-width: 300px;
+                    animation: slideIn 0.3s ease-out;
+                `;
+                toast.innerHTML = `
+                    <div style="font-weight: 600; margin-bottom: 5px;">${icon} ${title}</div>
+                    <div style="font-size: 14px; opacity: 0.9;">${content}</div>
+                `;
+                document.body.appendChild(toast);
+                
+                setTimeout(() => {
+                    toast.remove();
+                }, 3000); // Show for 3 seconds
+            }
+        }
+
+        function togglePluginMenu() {
+            // Show quick plugin menu
+            const menu = document.createElement('div');
+            menu.style.cssText = `
+                position: fixed;
+                bottom: 80px;
+                right: 20px;
+                background: white;
+                border-radius: 8px;
+                box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+                padding: 10px;
+                z-index: 1000;
+                min-width: 200px;
+            `;
+            menu.innerHTML = `
+                <div style="padding: 8px; cursor: pointer; border-radius: 4px;" onclick="logStudySession()">📚 Log Study Session</div>
+                <div style="padding: 8px; cursor: pointer; border-radius: 4px;" onclick="viewAllQuests()">🎯 View Quests</div>
+                <div style="padding: 8px; cursor: pointer; border-radius: 4px;" onclick="joinCheckin()">👥 Check-in Circles</div>
+                <div style="padding: 8px; cursor: pointer; border-radius: 4px;" onclick="toggleNotifications()">🔔 Notification History</div>
+                <div style="padding: 8px; cursor: pointer; border-radius: 4px;" onclick="toggleSettings()">⚙️ Settings</div>
+            `;
+            document.body.appendChild(menu);
+            
+            // Remove menu after 3 seconds
+            setTimeout(() => {
+                menu.remove();
+            }, 3000);
+        }
+
+        // Settings toggle function
+        function toggleSettings() {
+            const settingsPanel = document.getElementById('settingsPanel');
+            settingsPanel.style.display = settingsPanel.style.display === 'block' ? 'none' : 'block';
+        }
+
+        // Reset demo function
+        function resetDemo() {
+            // Clear all notifications
+            const notificationList = document.getElementById('notificationList');
+            notificationList.innerHTML = '';
+            
+            // Reset notification badge
+            const notificationBadge = document.getElementById('notificationBadge');
+            notificationBadge.style.display = 'none';
+            notificationBadge.textContent = '0';
+            
+            // Reset plugin data
+            MomentumPlugin.resetData();
+            
+            // Show reset confirmation
+            const notification = document.createElement('div');
+            notification.className = 'notification';
+            notification.textContent = '🔄 Demo reset successfully! All progress cleared.';
+            notification.style.position = 'fixed';
+            notification.style.top = '20px';
+            notification.style.left = '50%';
+            notification.style.transform = 'translateX(-50%)';
+            notification.style.zIndex = '1001';
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        // Initialize plugin when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            // Clear any existing data on page load for demo purposes
+            localStorage.removeItem('momentumPluginData');
+            MomentumPlugin.init();
+        });
+
+        // Global functions for onclick handlers
+        function completeModule(moduleType) {
+            MomentumPlugin.completeModule(moduleType);
+        }
+
+        function showMomentumDashboard() {
+            MomentumPlugin.showMomentumDashboard();
+        }
+
+        function showCourseMaterials() {
+            MomentumPlugin.showCourseMaterials();
+        }
+
+        function logStudySession() {
+            MomentumPlugin.logStudySession();
+        }
+
+        function viewAllQuests() {
+            MomentumPlugin.viewAllQuests();
+        }
+
+        function startQuest() {
+            MomentumPlugin.startQuest();
+        }
+
+        function joinCheckin() {
+            MomentumPlugin.joinCheckin();
+        }
+
+        function createCircle() {
+            MomentumPlugin.createCircle();
+        }
+    </script>
+</body>
+</html>
